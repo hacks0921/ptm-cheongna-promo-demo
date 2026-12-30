@@ -314,6 +314,7 @@ table{border-collapse:collapse;width:100%}
 }
 .step:nth-child(4) .step-num{background:var(--teal)}
 .step:nth-child(5) .step-num{background:var(--cobalt)}
+.step:nth-child(6) .step-num{background:var(--red)}
 .step h3{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--navy);line-height:1.4}
 .step p{margin-top:4px;font-size:14px;line-height:1.62;color:var(--muted)}
 .step-icon{width:20px;height:20px;color:var(--teal);margin-top:8px}
@@ -496,7 +497,7 @@ table{border-collapse:collapse;width:100%}
 .panel-head h3 .icon{width:19px;height:19px;color:var(--teal)}
 .panel-meta{font-size:11px;color:var(--muted-2);font-weight:500;line-height:1.5}
 .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
-.fee-table{min-width:430px;font-size:14px}
+.fee-table{min-width:0;font-size:14px}
 .fee-table th{
   font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.02em;
   color:var(--muted-2);text-align:left;padding:0 8px 10px;border-bottom:1px solid var(--outline);white-space:nowrap;
@@ -505,8 +506,8 @@ table{border-collapse:collapse;width:100%}
 .fee-table tr:last-child td{border-bottom:0}
 .fee-table td:first-child{font-weight:700;color:var(--navy)}
 .fee-table .ta-r{text-align:right}
-.fee-table .fee{font-weight:600;color:var(--navy);white-space:nowrap}
-.fee-table .hrs{color:var(--muted-2);white-space:nowrap}
+.fee-table .fee{font-weight:600;color:var(--navy);white-space:nowrap;text-align:right}
+.fee-table .hrs{color:var(--muted-2);white-space:nowrap;text-align:right}
 
 .calc-panel .field{margin-bottom:14px}
 .calc-panel .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -601,6 +602,62 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .footer-info a{font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--outline)}
 .footer-notes p{font-size:12px;line-height:1.65;color:var(--muted-2)}
 .footer-mark{margin-top:8px;font-family:var(--mono);letter-spacing:.01em}
+
+/* ---------- Survey ---------- */
+.inline-link{color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.survey-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}
+.survey-score{background:var(--navy);color:var(--paper);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.survey-score-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.survey-num{font-family:var(--mono);font-weight:600;font-size:clamp(36px,4vw,48px);line-height:1.05;color:#FDFBF6;letter-spacing:-.02em}
+.survey-num span{font-size:.42em;font-weight:500;color:rgba(246,242,232,.65);margin-left:4px;letter-spacing:0}
+.survey-stat-label{margin-top:6px;font-size:13.5px;font-weight:600;color:rgba(246,242,232,.85)}
+.survey-bars{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.survey-bars span{display:block;height:6px;border-radius:999px;background:rgba(246,242,232,.16);position:relative;overflow:hidden}
+.survey-bars span::after{content:"";position:absolute;inset:0;width:var(--v,90%);background:#34B3B1;border-radius:999px}
+.survey-memo{font-size:14px;line-height:1.6;color:rgba(246,242,232,.9);padding-top:14px;border-top:1px solid rgba(246,242,232,.16)}
+.survey-memo strong{color:#fff}
+.survey-detail{background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:22px}
+.survey-kicker{font-size:11px;letter-spacing:.08em;color:var(--teal-deep);font-weight:600}
+.survey-best{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px dashed var(--outline-soft)}
+.survey-pick{display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;background:var(--teal-cont);border:1px solid #B9E3E1;color:var(--teal-deep);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.bar-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--navy)}
+.bar-head .mono{font-size:13px;color:var(--teal-deep)}
+.bar{height:8px;border-radius:999px;background:var(--surface-cont);margin-top:6px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2AA7A5)}
+
+/* ---------- Pinned blog posts ---------- */
+.pinned-row{margin-top:22px}
+.pinned-label{font-size:11px;letter-spacing:.1em;color:var(--muted-2);font-weight:600;margin-bottom:10px}
+.pinned-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pinned-card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:rgba(253,251,246,.72);border:1px solid var(--outline);transition:border-color .15s ease,transform .15s ease,background-color .15s ease}
+.pinned-card:hover{border-color:var(--navy);background:var(--surface);transform:translateY(-2px)}
+.pinned-card .mono{font-size:10.5px;color:var(--teal-deep);font-weight:600}
+.pinned-card strong{font-size:14.5px;color:var(--navy);letter-spacing:-.01em}
+.pinned-card em{font-style:normal;font-size:12.5px;line-height:1.55;color:var(--muted-2)}
+
+/* ---------- Public fee box ---------- */
+.public-fee{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--surface-low);border:1px solid var(--outline-soft)}
+.public-fee-title{font-size:11px;letter-spacing:.06em;color:var(--muted-2);font-weight:600}
+.public-fee-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--muted)}
+.public-fee-list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--outline-soft)}
+.public-fee-list li span:first-child{font-weight:600;color:var(--navy)}
+.public-fee .fine-print{margin-top:8px}
+.fee-table .ask{color:var(--muted);font-weight:600;white-space:nowrap;text-align:right}
+
+/* ---------- Process strip ---------- */
+.process-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.process-strip li{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:16px;background:rgba(253,251,246,.78);border:1px solid var(--outline)}
+.process-strip .mono{font-size:11px;color:var(--teal-deep);font-weight:600}
+.process-strip strong{font-size:15.5px;color:var(--navy);letter-spacing:-.01em}
+.process-strip small{font-size:12.5px;color:var(--muted-2)}
+
+/* ---------- Quick consult ---------- */
+.quick-consult{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick-consult .btn{flex:1 1 auto}
+
+/* ---------- Mobile quick action bar ---------- */
+.mobile-bar{display:none}
 
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,0,0,1)}
@@ -701,9 +758,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
   .time-card{padding:18px 18px}
   .panel{padding:20px 18px}
   .fee-table{min-width:0}
-  .fee-table th:nth-child(2),.fee-table td:nth-child(2){display:none}
-  .fee-table th,.fee-table td{padding-left:5px;padding-right:5px}
-  .fee-table th{font-size:10.5px}
+  .fee-table th,.fee-table td{padding-left:6px;padding-right:6px}
+  .fee-table th{font-size:11px}
   .fee-table td{font-size:13.5px}
   .calc-amount{font-size:29px}
   .form-panel{padding:20px 18px}
@@ -727,6 +783,26 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 }
 
 /* ---------- Reduced motion ---------- */
+@media (max-width:960px){
+  body{padding-bottom:76px}
+  .mobile-bar{
+    display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:110;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(253,251,246,.94);border-top:1px solid var(--outline);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .mobile-bar .btn{flex:1;min-height:46px;padding:0 12px}
+  .survey-grid{grid-template-columns:1fr}
+  .process-strip{grid-template-columns:1fr}
+  .pinned-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .survey-score,.survey-detail{padding:20px 18px}
+  .survey-pick{font-size:17px}
+  .public-fee-list{grid-template-columns:1fr}
+  .process-strip li{padding:13px 16px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
